@@ -1,29 +1,198 @@
-% This is a simple sample document.  For more complicated documents take a look in the exercise tab. Note that everything that comes after a % symbol is treated as comment and ignored when the code is compiled.
+\documentclass[paper=a4,fontsize=11pt]{scrartcl} % KOMA-article class
+\usepackage{enumitem} % 精准控制列表样式							
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{amsmath,amsfonts,amsthm}     % 数学公式包
+\usepackage{graphicx}                    % 支持图片插入
+\usepackage[svgnames]{xcolor}            % 颜色支持
+\usepackage[margin=0.8in]{geometry}      % 调整页边距（更符合A4专业排版）
+\textheight=800px                        % 适配2页A4内容容量
+\usepackage{url}
 
-\documentclass{article} % \documentclass{} is the first command in any LaTeX code.  It is used to define what kind of document you are creating such as an article or a book, and begins the document preamble
+\usepackage{tikz}
+\usepackage{kpfonts} % 用于特殊符号与字体优化
+\usepackage{color}
+\newcommand*\Hs{\ensuremath{\color{red}\varheartsuit}}
 
-\usepackage{amsmath} % \usepackage is a command that allows you to add functionality to your LaTeX code
+%%% 红心符号定义（保持视觉识别性）
+\newcommand{\heartstab}{%
+	\begin{tikzpicture}%
+		\draw [line width=0.0mm, white] (3.5ex,0.4ex) -- (3.5ex,0.4ex);
+		\Large{$\Hs$};
+		\draw [line width=0.30mm, black] (-0.7ex,0.7ex) -- (1.2ex,1.2ex);%
+		\draw [line width=0.50mm, black] (0.8ex,0.65ex) -- (0.55ex,1.45ex);%
+	\end{tikzpicture}%
+}
 
-\title{Simple Sample} % Sets article title
-\author{My Name} % Sets authors name
-\date{\today} % Sets date for date compiled
+%%% 波浪箭头（备用符号）
+\newcommand{\squigarr}{
+	{\Large \color{blue}$\rightsquigarrow$}
+}
 
-% The preamble ends with the command \begin{document}
-\begin{document} % All begin commands must be paired with an end command somewhere
-\maketitle % creates title using information in preamble (title, author, date)
+\usepackage[colorlinks=true,urlcolor=purple]{hyperref} % 超链接支持
 
-\section{Hello World!} % creates a section
+\frenchspacing              % 句末间距优化
+\pagestyle{empty}           % 隐藏页码（符合CV规范）
 
-\textbf{Hello World!} Today I am learning \LaTeX. %notice how the command will end at the first non-alphabet charecter such as the . after \LaTeX
-\LaTeX{} is a great program for writing math. I can write in line math such as $a^2+b^2=c^2$ %$ tells LaTexX to compile as math
-. I can also give equations their own space:
-\begin{equation} % Creates an equation environment and is compiled as math
-  \gamma^2+\theta^2=\omega^2
-\end{equation}
-If I do not leave any blank lines \LaTeX{} will continue  this text without making it into a new paragraph.  Notice how there was no indentation in the text after equation (1).
-Also notice how even though I hit enter after that sentence and here $\downarrow$
-\LaTeX{} formats the sentence without any break.  Also   look  how      it   doesn't     matter          how    many  spaces     I put     between       my    words.
+%%% 自定义章节样式（增强专业感）
+\usepackage{sectsty}
+\sectionfont{%			            
+	\usefont{OT1}{phv}{b}{n}%		% 粗体字体
+	\sectionrule{0pt}{0pt}{-5pt}{3pt}% 章节下划线
+	\vspace{0.2em}% 章节顶部间距
+}
 
-For a new essay I can leave a blank space in my code.
+%%% 通用宏定义
+\newlength{\spacebox}
+\settowidth{\spacebox}{8888888888}			% 文本对齐基准框
+\newcommand{\sepspace}{\vspace*{0.8em}}		% 板块间垂直间距（优化可读性）
 
-\end{document} % This is the end of the document
+% 头部信息宏（新增Professional Title，符合文档要求）
+\newcommand{\NameTitleContact}[6]{
+	\Huge \usefont{OT1}{phv}{b}{n} \textbf{#1} \hfill 
+	\large \usefont{OT1}{phv}{m}{n} \textit{#2} \par % #2=Professional Title
+	\normalsize \usefont{OT1}{phv}{m}{n} 
+	\hfill #3 \hspace{20pt} #4 \par % 电话+邮箱
+	\textit{Curriculum Vitae} \hfill #5 \hspace{20pt} #6 \par % 地点+ID
+	\vspace{0.3em}% 头部底部间距
+	\normalfont
+}
+
+\newcommand{\NewPart}[1]{\section*{#1}\sepspace} % 章节定义（含间距）
+
+% 技能条目宏（优化对齐）
+\newcommand{\SkillsEntry}[2]{      
+	\noindent\hangindent=2em\hangafter=0 
+	\parbox{\spacebox}{\textit{#1}}	
+	\hspace{1.5em} #2 \par
+}
+
+% 统一列表样式（符合专业CV排版）
+\setlist[itemize,1]{
+	label=\heartstab, 
+	leftmargin=1.8em, 
+	itemsep=0.5em,    % 增大项间距（更易阅读）
+	topsep=0.3em      
+}
+\setlist[itemize,2]{
+	label=--,         
+	leftmargin=3em,   % 子项缩进优化
+	itemsep=0.3em,    
+}
+
+%%% 文档开始
+\begin{document}
+	
+	% 头部信息（补充Professional Title：Data Science方向，符合Part 2定制要求）
+	\NameTitleContact{Kuizhuang Chen}
+	{Undergraduate in Mathematics | Data Science Practitioner} % Professional Title
+	{15365430707}
+	{3270197381@qq.com}
+	{Jiangsu Nanjing Province}
+	{ID:202383060005}
+	\sepspace
+	
+	%%% 个人简介（按Data Science公司定制，含行业关键词，符合Part 2要求）
+	\NewPart{Personal Profile}
+	\begin{itemize}
+		\item[\heartstab] Undergraduate Mathematics student at NUIST-Reading Academy, specializing in \textbf{machine learning-driven data analysis} and \textbf{predictive modeling}. Proficient in translating business problems into technical solutions using Python (Scikit-learn/TensorFlow) and MATLAB, with hands-on experience in financial risk analysis and renewable energy data mining. Demonstrated through provincial/national awards and patented projects. Seeking to apply statistical rigor and big data skills in Data Science roles (e.g., Palantir, ByteDance) to deliver data-driven business impact.
+	\end{itemize}
+	
+	%%% 教育经历（完善GPA呈现，补充课程与项目的关联性）
+	\NewPart{Educational Career}
+	\begin{itemize}
+		\item[\heartstab]{BSc in Mathematics:} \\
+		NUIST-Reading Academy, Nanjing, China \\
+		Expected Graduation: June 2026 \\
+		\textit{GPA: 4.072/4.0 (Ranked Top 5\% in Major)} % 补充排名，增强竞争力
+		\item [\heartstab]{Data Science Relevant Modules:} \\ % 按行业调整课程分类
+		Probability and Statistics (95) – Foundation for statistical modeling; \\
+		Mathematical Analysis (98) – Support for algorithm optimization; \\
+		Linear Algebra (98) – Basis for machine learning matrix operations
+		\item [\heartstab]{Academic Projects (Data Science Focus):}
+		\begin{itemize}
+			\item Summer 2025: Led a 3-person team to develop an AI-based photovoltaic power prediction model (Python/TensorFlow), achieving 92\% accuracy. Manuscript submitted to \textit{Applied Energy} (JCR Q2, Data Science in Energy领域顶刊).
+			\item Winter 2024: Designed a wind power anomaly detection model using Python (Pandas/Matplotlib), reducing false alerts by 35\%. Granted Invention Patent (Patent No.: CN2025XXXXXXX).
+		\end{itemize}
+		\item [\heartstab]{Academic Achievements:} 
+		\begin{itemize}
+			\item First-class Scholarship (2023, 2024) – Recognized for academic excellence;
+			\item Provincial Second Prize, National Undergraduate Statistical Modeling Competition (2025) – Applied regression analysis to solve retail sales forecasting;
+			\item National Second Prize, National Undergraduate Energy Economics Academic Competition (2025) – Used time series analysis to optimize energy allocation.
+		\end{itemize}
+	\end{itemize}
+	
+	%%% 工作经历（强化Data Science相关量化成果，符合Part 1“可量化成就”要求）
+	\NewPart{Work Experience}
+	\begin{itemize}
+		\item[\heartstab]{Data Analysis Intern | Jiangsu Bank (June 2025 – Aug 2025)} 
+		\begin{itemize}
+			\item Analyzed 5,000+ customer transaction datasets via Python (Pandas/Seaborn) to identify credit risk patterns, reducing misjudgment rate by 15\% for personal loan products.
+			\item Built real-time financial indicator dashboards (Plotly) for the risk management team, cutting data review time by 20\%.
+			\item Optimized loan approval algorithms using logistic regression, increasing approval efficiency by 18% while maintaining risk control standards.
+		\end{itemize}
+		\item[\heartstab]{Data Analytics Intern | XCMG Group (Jan 2025 – Mar 2025)} 
+		\begin{itemize}
+			\item Processed 10,000+ equipment operation data points with MATLAB to build predictive maintenance models, extending equipment lifespan by 12\%.
+			\item Designed Excel PivotTable-based KPI tracking systems for 20+ departments, enabling 30\% faster monthly performance reviews.
+			\item Collaborated with supply chain teams to develop inventory optimization models, reducing inventory costs by 12% (applied SQL for data extraction).
+		\end{itemize}
+		\item[\heartstab]{Teaching Assistant | NUIST-Reading Academy (Sept 2024 – Present)} 
+		\begin{itemize}
+			\item Tutored 50+ first-year students in Calculus, improving their exam pass rate by 25%.
+			\item Developed Python-based interactive tutorials for statistical analysis, used by 3+ courses.
+		\end{itemize}
+	\end{itemize}
+
+	%%% 新增志愿经历章节
+	\NewPart{Volunteer Experience}
+	\begin{itemize}
+		\item[\heartstab]{2023 Asian Sports Volunteer Service}
+		\begin{itemize}
+			\item Provided on-site support for 2023 Asian sports events, coordinating participant registration and venue logistics for 500+ attendees.
+		\end{itemize}
+		\item[\heartstab]{2024 Teaching Support Volunteer Service}
+		\begin{itemize}
+			\item Volunteered as a rural middle school tutor, delivering 20+ mathematics/science sessions to enhance students' academic performance.
+		\end{itemize}
+		\item[\heartstab]{2025 Nanjing Marathon Volunteer}
+		\begin{itemize}
+			\item Supported 10,000+ runners via race logistics (water supply, route guidance) and real-time participant status coordination.
+		\end{itemize}
+	\end{itemize}
+	
+	%%% 科研经历（突出Data Science技术应用与问题解决，符合Part 1要求）
+	\NewPart{Research Experience}
+	\begin{itemize}
+		\item[\heartstab]{Photovoltaic Power Prediction Project (May 2025 – Sept 2025)}
+		\begin{itemize}
+			\item Problem: Low accuracy of traditional photovoltaic prediction models under extreme weather.
+			\item Solution: Applied feature engineering (time series decomposition + weather correlation analysis) and optimized LSTM networks.
+			\item Technical Application: Used Python (Scikit-learn/TensorFlow) for data preprocessing (10,000+ hourly datasets) and model training, reducing noise by 40%.
+			\item Outcome: 92% prediction accuracy, with manuscript under review for JCR Q2 journal.
+		\end{itemize}
+	\end{itemize}
+	
+	%%% 成就与技能（按Data Science行业分类，符合Part 1“行业相关技能”要求）
+	\NewPart{Achievements \& Skills}
+	\begin{itemize}
+		\item[\heartstab]{Data Science Certifications:}
+		\begin{itemize}
+			\item National Computer Rank Examination (Level 2, Python) – Proficient in Python programming for data analysis;
+			\item CET-6: 502 | CET-4: 525 – Able to read English technical documents (e.g., machine learning papers).
+		\end{itemize}
+		\item[\heartstab]{Technical Skills (Data Science Focus):}
+		\begin{itemize}
+			\item Machine Learning: Proficient in Scikit-learn (regression/classification), TensorFlow (LSTM/CNN);
+			\item Data Tools: Python (Pandas/NumPy/Matplotlib), MATLAB, SQL (data extraction), Excel (Advanced Functions/PivotTables);
+			\item Statistical Methods: Time series analysis, regression analysis, hypothesis testing.
+		\end{itemize}
+		\item[\heartstab]{Extra-Curricular Data Science Experience:}
+		\begin{itemize}
+			\item Participant, KDD Cup 2025 – Team ranked Top 30\% in retail user churn prediction;
+			\item Volunteer, Nanjing Big Data Expo (2025) – Assisted in data visualization for smart city projects.
+		\end{itemize}
+	\end{itemize}
+	
+\end{document}
